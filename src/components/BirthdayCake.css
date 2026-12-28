@@ -1,0 +1,385 @@
+/* =========================================================
+   The Blooming Birthday Surprise — Photorealistic Cake Stage
+   Real 3-tier white buttercream rose cake + slender wax candles
+   ========================================================= */
+
+.bloom-cake-stage {
+  position: relative;
+  display: block;
+  width: min(640px, 94vw);
+  margin: 0 auto;
+  padding: 10px;
+  border: 1px solid rgba(212, 176, 136, 0.42);
+  border-radius: 26px;
+  background: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.94) 0%,
+    rgba(253, 245, 247, 0.9) 100%
+  );
+  box-shadow:
+    0 26px 64px rgba(154, 108, 122, 0.18),
+    0 6px 20px rgba(198, 159, 112, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: box-shadow 0.55s ease, transform 0.55s ease, border-color 0.55s ease;
+}
+
+.bloom-cake-stage.is-idle:hover {
+  border-color: rgba(212, 162, 120, 0.72);
+  box-shadow:
+    0 30px 72px rgba(154, 108, 122, 0.24),
+    0 8px 26px rgba(212, 166, 108, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+.bloom-cake-stage.has-glow {
+  border-color: rgba(226, 182, 116, 0.72);
+  box-shadow:
+    0 28px 74px rgba(218, 156, 98, 0.28),
+    0 10px 30px rgba(232, 174, 192, 0.24),
+    inset 0 1px 0 rgba(255, 252, 244, 1);
+}
+
+.bloom-cake-stage:disabled {
+  cursor: default;
+}
+
+.bloom-cake-stage:focus-visible {
+  outline: 2px solid #d49d5d;
+  outline-offset: 6px;
+}
+
+/* Exact 3:2 aspect ratio frame keeps candles locked to the real cake top */
+.bloom-photo-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #f8f2ef;
+}
+
+.bloom-cake-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  filter: brightness(1.06) contrast(0.97) saturate(1.04);
+  transition: filter 0.8s ease;
+}
+
+.bloom-cake-stage.has-glow .bloom-cake-photo {
+  filter: brightness(1.1) contrast(0.99) saturate(1.08);
+}
+
+/* Soft ivory & blush photographic studio light veil */
+.bloom-studio-veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse at 50% 42%,
+      rgba(255, 250, 246, 0.04) 0%,
+      rgba(255, 238, 242, 0.14) 58%,
+      rgba(248, 234, 238, 0.26) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(255, 248, 245, 0.26) 0%,
+      rgba(255, 250, 248, 0) 28%,
+      rgba(255, 242, 246, 0.14) 100%
+    );
+}
+
+/* Warm golden candlelight bloom illuminating the frosting & nearby roses */
+.bloom-candle-glow {
+  position: absolute;
+  left: 49.2%;
+  top: 22%;
+  width: 68%;
+  height: 76%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 224, 150, 0.44) 0%,
+    rgba(255, 192, 128, 0.22) 34%,
+    rgba(255, 204, 218, 0.12) 56%,
+    transparent 74%
+  );
+  mix-blend-mode: screen;
+  pointer-events: none;
+  transition: opacity 0.55s ease, transform 0.75s ease;
+  z-index: 3;
+}
+
+/* Subtle bottom marble surface reflection edge */
+.bloom-marble-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 16%;
+  background: linear-gradient(
+    to top,
+    rgba(255, 251, 249, 0.32) 0%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Very subtle warm hint highlight while unlit */
+.bloom-tap-shimmer {
+  position: absolute;
+  left: 49%;
+  top: 16%;
+  width: 28%;
+  height: 20%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 244, 214, 0.24) 0%,
+    transparent 70%
+  );
+  animation: bloomIdlePulse 3.6s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 4;
+}
+
+@keyframes bloomIdlePulse {
+  0%, 100% { opacity: 0.35; transform: translate(-50%, -50%) scale(0.95); }
+  50% { opacity: 0.85; transform: translate(-50%, -50%) scale(1.08); }
+}
+
+/* ---------- Slender Realistic Candles ---------- */
+.bloom-candles-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.real-candle {
+  position: absolute;
+  bottom: 83.2%; /* Seated right on the top ridge of the white buttercream tier */
+  width: 1.35%;
+  min-width: 5px;
+  max-width: 9px;
+  transform-origin: bottom center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.real-wax-shaft {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 2px 2px 1px 1px;
+  background: linear-gradient(
+    90deg,
+    #d9c5a8 0%,
+    #f9f1e4 32%,
+    #fffdf8 52%,
+    #e8d5b8 82%,
+    #bfa37c 100%
+  );
+  box-shadow:
+    0 2px 6px rgba(60, 42, 34, 0.36),
+    inset 0 2px 2px rgba(255, 255, 255, 0.72);
+  overflow: hidden;
+}
+
+.real-wax-highlight {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 24%;
+  width: 24%;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.85) 0%,
+    rgba(255, 255, 255, 0.25) 100%
+  );
+}
+
+/* Warm translucent wax glow near the top when lit */
+.real-wax-subsurface {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 38%;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 198, 96, 0.85) 0%,
+    rgba(255, 174, 88, 0.28) 55%,
+    transparent 100%
+  );
+}
+
+.real-wax-base {
+  width: 155%;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    rgba(96, 68, 56, 0.42) 0%,
+    transparent 74%
+  );
+}
+
+.real-wick {
+  width: 1.5px;
+  height: 6px;
+  margin-bottom: -1px;
+  border-radius: 1px;
+  background: linear-gradient(to top, #362520, #19110e);
+  z-index: 2;
+}
+
+/* Brief soft spark flash when a candle catches */
+.real-ignite-flare {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  width: 26px;
+  height: 26px;
+  margin-left: -13px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 250, 224, 0.95) 0%,
+    rgba(255, 198, 96, 0.62) 40%,
+    transparent 72%
+  );
+  animation: realIgnitePop 0.55s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes realIgnitePop {
+  0% { transform: scale(0.25); opacity: 1; }
+  55% { transform: scale(1.3); opacity: 0.78; }
+  100% { transform: scale(1.85); opacity: 0; }
+}
+
+/* Natural slender candle flame */
+.real-flame-wrap {
+  position: relative;
+  width: 10px;
+  height: 22px;
+  margin-bottom: -2px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transform-origin: bottom center;
+  opacity: 0;
+  transform: scale(0.15) translateY(4px);
+  transition: opacity 0.42s ease, transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 3;
+}
+
+.real-flame-wrap.is-lit {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+.real-flame-halo {
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  width: 34px;
+  height: 34px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 212, 118, 0.68) 0%,
+    rgba(255, 168, 84, 0.24) 44%,
+    transparent 72%
+  );
+  animation: realHaloBreath 2.1s ease-in-out infinite alternate;
+}
+
+.real-flame-outer {
+  position: relative;
+  width: 7.5px;
+  height: 18px;
+  border-radius: 50% 50% 42% 42% / 68% 68% 32% 32%;
+  background: linear-gradient(
+    to top,
+    rgba(218, 108, 22, 0.92) 0%,
+    rgba(248, 164, 52, 0.96) 44%,
+    rgba(255, 232, 148, 0.98) 82%,
+    #fffdf0 100%
+  );
+  box-shadow:
+    0 0 8px rgba(255, 186, 82, 0.85),
+    0 0 18px rgba(244, 152, 62, 0.45);
+  transform-origin: bottom center;
+  animation: realFlameFlicker 1.65s ease-in-out infinite;
+}
+
+.real-flame-core {
+  position: absolute;
+  bottom: 1.5px;
+  left: 50%;
+  width: 3.5px;
+  height: 8px;
+  transform: translateX(-50%);
+  border-radius: 50% 50% 44% 44% / 65% 65% 35% 35%;
+  background: linear-gradient(
+    to top,
+    rgba(130, 178, 238, 0.72) 0%,
+    #fffbe6 55%,
+    #ffffff 100%
+  );
+  animation: realFlameFlicker 1.35s ease-in-out infinite reverse;
+}
+
+@keyframes realFlameFlicker {
+  0%, 100% { transform: rotate(-1.2deg) scaleY(1) scaleX(0.98); }
+  25% { transform: rotate(1.6deg) scaleY(1.05) scaleX(0.95); }
+  52% { transform: rotate(-0.8deg) scaleY(0.96) scaleX(1.02); }
+  78% { transform: rotate(1.9deg) scaleY(1.06) scaleX(0.96); }
+}
+
+@keyframes realHaloBreath {
+  0% { opacity: 0.7; transform: translateX(-50%) scale(0.92); }
+  100% { opacity: 1; transform: translateX(-50%) scale(1.16); }
+}
+
+@media (max-width: 520px) {
+  .bloom-cake-stage {
+    width: 100%;
+    padding: 7px;
+    border-radius: 20px;
+  }
+
+  .bloom-photo-frame {
+    border-radius: 14px;
+  }
+
+  .real-flame-wrap {
+    width: 8px;
+    height: 17px;
+  }
+
+  .real-flame-outer {
+    width: 6px;
+    height: 14px;
+  }
+
+  .real-wick {
+    height: 4.5px;
+  }
+}

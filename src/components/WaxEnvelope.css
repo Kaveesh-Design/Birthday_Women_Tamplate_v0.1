@@ -1,0 +1,330 @@
+/* =========================================================
+   Modern Luxury 3D Wax-Sealed Invitation Envelope
+   Blush Pink Silk Paper • Champagne Foil Liner • Rose-Gold Seal
+   ========================================================= */
+
+.envelope-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: min(320px, 84vw);
+  height: 245px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  perspective: 1200px;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.envelope-stage:focus-visible {
+  outline: 2px solid #df789f;
+  outline-offset: 12px;
+  border-radius: 20px;
+}
+
+.envelope-halo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 340px;
+  height: 260px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    rgba(255, 214, 228, 0.72) 0%,
+    rgba(255, 232, 188, 0.34) 45%,
+    transparent 74%
+  );
+  filter: blur(18px);
+  pointer-events: none;
+  transition: transform 0.6s ease, opacity 0.6s ease;
+}
+
+.envelope-halo.is-bright {
+  transform: translate(-50%, -50%) scale(1.22);
+  opacity: 1;
+}
+
+.envelope-3d {
+  position: relative;
+  width: 292px;
+  height: 194px;
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 20px 30px rgba(176, 78, 120, 0.24));
+}
+
+/* Back wall & shimmering blush-gold foil liner */
+.env-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px 10px 14px 14px;
+  background: linear-gradient(160deg, #ffeaf2 0%, #f9d1e0 100%);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  overflow: hidden;
+  z-index: 1;
+}
+
+.env-liner {
+  position: absolute;
+  inset: 6px;
+  border-radius: 6px;
+  background:
+    radial-gradient(circle at 20% 25%, rgba(255, 255, 255, 0.85) 0%, transparent 45%),
+    radial-gradient(circle at 80% 35%, rgba(255, 232, 176, 0.6) 0%, transparent 48%),
+    linear-gradient(135deg, #fbe2ea 0%, #f2d5e8 50%, #f8e5c8 100%);
+  opacity: 0.9;
+}
+
+/* Inner sliding luxury invitation card */
+.env-inner-card {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 12px;
+  height: 170px;
+  border-radius: 10px;
+  background: linear-gradient(165deg, #ffffff 0%, #fff6f9 65%, #fff0e8 100%);
+  border: 1px solid rgba(226, 168, 120, 0.55);
+  box-shadow: 0 10px 26px rgba(154, 70, 108, 0.2);
+  padding: 9px;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.inner-card-border {
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+  border: 1px solid rgba(226, 162, 186, 0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  text-align: center;
+}
+
+.inner-card-script {
+  font-family: var(--font-script);
+  font-size: 1.75rem;
+  line-height: 1.05;
+  color: #cf638e;
+}
+
+.inner-card-name {
+  font-family: var(--font-serif);
+  font-size: 1.7rem;
+  font-weight: 600;
+  line-height: 1.05;
+  color: #4f2038;
+  letter-spacing: 0.02em;
+}
+
+.inner-card-age {
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #b47832;
+  margin-top: 2px;
+}
+
+.inner-card-line {
+  width: 44px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #e4a1b9, transparent);
+  margin: 6px 0 4px;
+}
+
+.inner-card-date {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: #8c5c74;
+}
+
+.inner-card-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.72) 48%,
+    transparent 65%
+  );
+  transform: translateX(-100%);
+  animation: cardSheen 4.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes cardSheen {
+  0%, 60% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+
+/* Side pocket flaps */
+.env-flap-left,
+.env-flap-right {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.env-flap-left {
+  clip-path: polygon(0 0, 52% 52%, 0 100%);
+  background: linear-gradient(135deg, #fff5f9 0%, #f9d4e3 100%);
+  border-radius: 10px 0 0 14px;
+}
+
+.env-flap-right {
+  clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+  background: linear-gradient(225deg, #fff5f9 0%, #f6cadc 100%);
+  border-radius: 0 10px 14px 0;
+}
+
+/* Bottom front pocket flap */
+.env-flap-bottom {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  clip-path: polygon(0 100%, 50% 46%, 100% 100%);
+  background: linear-gradient(180deg, #ffe9f2 0%, #f8c8da 100%);
+  border-radius: 0 0 14px 14px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  pointer-events: none;
+}
+
+.env-gold-trim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, transparent 45%);
+}
+
+/* Top 3D Animated Flap */
+.env-flap-top-wrap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 58%;
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.env-flap-top-front,
+.env-flap-top-back {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  backface-visibility: hidden;
+  border-radius: 10px 10px 0 0;
+}
+
+.env-flap-top-front {
+  background: linear-gradient(180deg, #fff9fc 0%, #fbd6e5 70%, #f1b6ce 100%);
+  filter: drop-shadow(0 6px 10px rgba(176, 82, 122, 0.16));
+}
+
+.env-flap-top-back {
+  transform: rotateX(180deg);
+  background: linear-gradient(135deg, #fcebf2 0%, #f4d8e8 50%, #f7e4c5 100%);
+}
+
+/* Sculpted 3D Rose-Gold Wax Seal */
+.env-wax-seal {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  width: 68px;
+  height: 68px;
+  margin-left: -34px;
+  margin-top: -34px;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.seal-ring-pulse {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(232, 134, 174, 0.55);
+  animation: sealRipple 2.4s ease-out infinite;
+}
+
+@keyframes sealRipple {
+  0% { transform: scale(0.86); opacity: 0.9; }
+  100% { transform: scale(1.42); opacity: 0; }
+}
+
+.seal-wax-outer {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  border-radius: 50% 46% 52% 48% / 48% 52% 46% 50%;
+  background: radial-gradient(
+    circle at 32% 28%,
+    #ffe3ee 0%,
+    #e988ae 42%,
+    #c65682 78%,
+    #9f3c64 100%
+  );
+  box-shadow:
+    0 8px 18px rgba(154, 54, 96, 0.36),
+    inset 0 2px 4px rgba(255, 255, 255, 0.65),
+    inset 0 -3px 6px rgba(112, 32, 66, 0.42);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.seal-wax-inner {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 232, 240, 0.72);
+  background: radial-gradient(circle at 35% 32%, #f4a4c4 0%, #cf628e 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #fffaf5;
+  box-shadow: inset 0 2px 5px rgba(118, 36, 70, 0.3);
+}
+
+.seal-number {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 600;
+  line-height: 0.9;
+  text-shadow: 0 1px 4px rgba(110, 32, 66, 0.4);
+}
+
+.seal-sparkle {
+  margin-top: 1px;
+  opacity: 0.92;
+}
+
+.envelope-shadow {
+  position: absolute;
+  bottom: 4px;
+  width: 244px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(168, 76, 114, 0.28) 0%, transparent 72%);
+  pointer-events: none;
+}
+
+@media (max-width: 420px) {
+  .envelope-3d {
+    transform: scale(0.92);
+  }
+}

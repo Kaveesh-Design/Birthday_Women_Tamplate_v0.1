@@ -1,0 +1,123 @@
+:root {
+  /* Light Pink & White Girl's Birthday Palette */
+  --night-deep: #4a2338;
+  --night-plum: #6d3a55;
+  --night-soft: #8d5572;
+
+  --ivory: #fffafd;
+  --ivory-warm: #fff2f7;
+  --blush-veil: #ffe6f0;
+  --blush: #ffc8dc;
+  --blush-deep: #e87fa5;
+  --lavender-veil: #f7eefc;
+  --lavender: #e4ccf7;
+  --lavender-deep: #a97cc8;
+
+  --gold: #d6a45b;
+  --gold-light: #f3d79e;
+  --gold-pale: #fff3da;
+  --gold-deep: #b37d32;
+  --gold-gradient: linear-gradient(135deg, #f9d8e6 0%, #f09ebc 48%, #d97ba0 100%);
+
+  --ink: #49233a;
+  --ink-soft: #784d65;
+  --ink-muted: #9e738b;
+  --surface: rgba(255, 255, 255, 0.88);
+  --surface-strong: #ffffff;
+  --border-gold: rgba(232, 148, 180, 0.38);
+  --border-gold-strong: rgba(218, 122, 160, 0.62);
+
+  --shadow-soft: 0 18px 46px rgba(214, 118, 158, 0.14);
+  --shadow-gold: 0 14px 36px rgba(226, 120, 162, 0.28);
+  --shadow-card: 0 24px 56px rgba(196, 100, 142, 0.18);
+
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-script: 'Pinyon Script', cursive;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: var(--ink);
+  background: var(--ivory);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100svh;
+  width: 100%;
+  overflow-x: clip;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Custom selection */
+::selection {
+  background: rgba(198, 159, 89, 0.25);
+  color: var(--ink);
+}
+
+/* Accessibility focus ring */
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
